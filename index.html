@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ho Man Ki - E-portfolio | SDD4007 21st Century Workplace Competencies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: #3498db;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .logo span {
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1::after {
+            background-color: #f1c40f;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .student-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 30px;
+        }
+        
+        .student-info p {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        /* 内容卡片 */
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 技能展示 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .skill-category {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .skill-item {
+            margin-bottom: 20px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-level {
+            height: 100%;
+            background-color: #3498db;
+            border-radius: 5px;
+        }
+        
+        /* 职业目标时间线 */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #3498db;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-end;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: calc(50% - 40px);
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            transform: rotate(45deg);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            left: -10px;
+        }
+        
+        .timeline-period {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        /* 证明材料 */
+        .artifacts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .artifact-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .artifact-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .artifact-icon {
+            background-color: #3498db;
+            color: white;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .artifact-content {
+            padding: 20px;
+        }
+        
+        /* 职业计划 */
+        .plan-phase {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #3498db;
+        }
+        
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .phase-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+        }
+        
+        .phase-duration {
+            background-color: #ecf0f1;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .thank-you {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #f1c40f;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                justify-content: flex-start !important;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 70px);
+                margin-left: 70px;
+            }
+            
+            .timeline-content::after {
+                left: -10px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background-color: #2c3e50;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transition: left 0.3s;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">E-portfolio<span> | SDD4007</span></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#competencies">Competencies</a></li>
+                    <li><a href="#career-goal">Career Goals</a></li>
+                    <li><a href="#career-plan">Career Plan</a></li>
+                    <li><a href="#artifacts">Artifacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首页/英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Enhancing Competencies in the 21st Century Workplace</h1>
+            <p>E-portfolio showcasing my technical skills, career aspirations, and professional development plan</p>
+            
+            <div class="student-info">
+                <p><strong>Name:</strong> Ho Man Ki</p>
+                <p><strong>Student No.:</strong> 240122568</p>
+                <p><strong>Programme Code / Class:</strong> IT114105 / 2B</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自我介绍 -->
+    <section id="about">
+        <div class="container">
+            <h2>Self-introduction & Personal Competency</h2>
+            <div class="card">
+                <h3>About Me</h3>
+                <p>I am a Year 2 student pursuing a Higher Diploma in Software Engineering at HKIIT. With a strong foundation in both technical and soft skills, I am eager to apply my knowledge in a professional IT environment.</p>
+                
+                <h3 style="margin-top: 30px;">Academic Background</h3>
+                <p>Currently studying Software Engineering at HKIIT with high scores in software engineering, database, and computer system related courses.</p>
+                
+                <h3 style="margin-top: 30px;">Professional Experience</h3>
+                <p>2 years of catering experience honed my stress resilience, communication, and detail orientation. I am eager to apply this service mindset to IT support roles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 能力展示 -->
+    <section id="competencies">
+        <div class="container">
+            <h2>Personal Competencies</h2>
+            
+            <div class="skills-container">
+                <!-- 技术能力 -->
+                <div class="skill-category">
+                    <div class="card">
+                        <h3><i class="fas fa-code"></i> Technical Competencies</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Programming & Database</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 90%"></div>
+                            </div>
+                            <p>Java, Python, JavaScript, SQL, Git, HTML/CSS</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>IT Support Foundation</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 85%"></div>
+                            </div>
+                            <p>Desktop OS, User Account Management, Software Troubleshooting</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Office & Cloud Tools</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 80%"></div>
+                            </div>
+                            <p>Microsoft 365, Outlook, OneDrive</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>IT Asset & Document Management</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 75%"></div>
+                            </div>
+                            <p>Data Organization, Document Management</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 软技能 -->
+                <div class="skill-category">
+                    <div class="card">
+                        <h3><i class="fas fa-users"></i> Soft Competencies</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Communication</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 90%"></div>
+                            </div>
+                            <p>Fluent Cantonese, basic English & Mandarin; clear explanation to non-technical users</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Pressure Handling</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 85%"></div>
+                            </div>
+                            <p>Proven ability to prioritize tasks in high-pressure environments</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Team Collaboration</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 85%"></div>
+                            </div>
+                            <p>Coordinate with team members and stakeholders efficiently</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Problem-Solving & Attention to Detail</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 90%"></div>
+                            </div>
+                            <p>Meticulous execution and logical thinking</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Service Mindset & Continuous Learning</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 95%"></div>
+                            </div>
+                            <p>User-oriented, proactive in acquiring new skills</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 职业目标 -->
+    <section id="career-goal">
+        <div class="container">
+            <h2>Career Goals</h2>
+            
+            <div class="timeline">
+                <!-- 短期目标 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-period">Short-term (6-12 months)</div>
+                        <h3>IT Support Specialist</h3>
+                        <p><strong>Target Position:</strong> Secure a full-time IT Support Specialist role at Fwone Science & Technology (Yuen Long) or a reputable IT service firm</p>
+                        <ul>
+                            <li>Quickly adapt to the job requirements and proficiently complete daily IT support tasks</li>
+                            <li>Master hardware/software support, user account management</li>
+                            <li>Provide basic support for Microsoft 365 & SAP applications</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 中期目标 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-period">Mid-term (1-3 years)</div>
+                        <h3>Senior IT Support Engineer</h3>
+                        <p><strong>Core Competencies:</strong></p>
+                        <ul>
+                            <li>Master LAN/WAN network troubleshooting & SAP support</li>
+                            <li>Advanced IT asset management & system optimization</li>
+                            <li>Handle complex cases independently & coordinate with external vendors</li>
+                        </ul>
+                        <p><strong>Certifications:</strong> CompTIA A+ & Microsoft 365 Certified: Modern Desktop</p>
+                    </div>
+                </div>
+                
+                <!-- 长期目标 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-period">Long-term (3-5 years)</div>
+                        <h3>IT Support Team Supervisor</h3>
+                        <ul>
+                            <li><strong>Team Leadership:</strong> Lead a small IT support team to complete daily work efficiently</li>
+                            <li><strong>Process Optimization:</strong> Optimize IT support workflows to improve user service efficiency</li>
+                            <li><strong>Skill Expansion:</strong> Expand knowledge to IT system maintenance and cloud service support</li>
+                            <li><strong>Core Member:</strong> Become a key player with comprehensive technical and management capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 职业计划 -->
+    <section id="career-plan">
+        <div class="container">
+            <h2>Career Plan</h2>
+            
+            <div class="plan-phase">
+                <div class="phase-header">
+                    <div class="phase-title">Phase 1 (0-6 months)</div>
+                    <div class="phase-duration">Foundation Building</div>
+                </div>
+                <ul>
+                    <li><strong>Academic Excellence:</strong> Complete HKIIT software engineering courses with high scores; focus on computer system and network modules</li>
+                    <li><strong>Targeted Tech Learning:</strong> Learn Microsoft 365/Outlook/OneDrive in-depth support via online courses</li>
+                    <li><strong>Practical IT Practice:</strong> Simulate user account/permission management and software distribution tasks</li>
+                    <li><strong>Job Application Prep:</strong> Polish resume/cover letter; practice IT support interview questions</li>
+                    <li><strong>Language & Communication:</strong> Take basic business English/Mandarin courses for IT industry</li>
+                </ul>
+                <p><strong>Phase Goal:</strong> Transform academic knowledge into professional IT support capabilities within 6 months</p>
+            </div>
+            
+            <div class="plan-phase">
+                <div class="phase-header">
+                    <div class="phase-title">Phase 2 (1-3 years)</div>
+                    <div class="phase-duration">Skill Development</div>
+                </div>
+                <ul>
+                    <li>Take on complex IT support cases, mentor new staff, and accumulate team management experience</li>
+                    <li>Learn IT support team management knowledge; take project management/leadership courses</li>
+                    <li>Expand knowledge to cloud service support (Azure/AWS) and enterprise IT system maintenance</li>
+                    <li>Optimize IT support process; establish a standardized case handling and knowledge base system</li>
+                </ul>
+            </div>
+            
+            <div class="plan-phase">
+                <div class="phase-header">
+                    <div class="phase-title">Phase 3 (3-5 years)</div>
+                    <div class="phase-duration">Leadership & Specialization</div>
+                </div>
+                <ul>
+                    <li>Master cloud service support, enterprise IT system operation & maintenance, and IT risk management</li>
+                    <li>Develop expertise in process re-engineering, knowledge base construction, and self-service support system design</li>
+                    <li>Keep up with latest IT service trends; participate in industry seminars and training</li>
+                    <li>Explore AI-based support tools, cloud native technology, and enterprise digital transformation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 证明材料 -->
+    <section id="artifacts">
+        <div class="container">
+            <h2>Supporting Artifacts & Summary</h2>
+            
+            <div class="artifacts-container">
+                <div class="artifact-card">
+                    <div class="artifact-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="artifact-content">
+                        <h3>Academic Transcript</h3>
+                        <p>HKIIT Academic Transcript showing high scores in software engineering, database and computer system related courses.</p>
+                    </div>
+                </div>
+                
+                <div class="artifact-card">
+                    <div class="artifact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="artifact-content">
+                        <h3>GitHub Repository</h3>
+                        <p>Displays personal programming projects and Git version control records.</p>
+                    </div>
+                </div>
+                
+                <div class="artifact-card">
+                    <div class="artifact-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="artifact-content">
+                        <h3>M365 Operation Certificate</h3>
+                        <p>Proves practical ability to use Microsoft 365, Outlook and OneDrive.</p>
+                    </div>
+                </div>
+                
+                <div class="artifact-card">
+                    <div class="artifact-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="artifact-content">
+                        <h3>Work Reference Letter</h3>
+                        <p>Catering industry reference attesting to ability to work under pressure, team coordination and communication skills.</p>
+                    </div>
+                </div>
+                
+                <div class="artifact-card">
+                    <div class="artifact-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="artifact-content">
+                        <h3>Group Project Certificate</h3>
+                        <p>HKIIT Group Project Completion Certificate proving team collaboration and problem-solving skills.</p>
+                    </div>
+                </div>
+                
+                <div class="artifact-card">
+                    <div class="artifact-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="artifact-content">
+                        <h3>Personal Webpage</h3>
+                        <p>HTML/CSS Personal Webpage verifying front-end technology skills and hands-on problem-solving ability.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 专业概况总结 -->
+            <div class="card" style="margin-top: 40px;">
+                <h3>Professional Profile Summary</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 20px;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h4><i class="fas fa-laptop"></i> Technical & Academic Foundation</h4>
+                        <p>HKIIT Software Engineering graduate with a solid grasp of IT support fundamentals and continuous skill enhancement.</p>
+                    </div>
+                    
+                    <div style="flex: 1; min-width: 300px;">
+                        <h4><i class="fas fa-user-friends"></i> Customer-Centric Soft Skills</h4>
+                        <p>Catering industry experience has honed my communication and problem-solving skills, essential for user support.</p>
+                    </div>
+                    
+                    <div style="flex: 1; min-width: 300px;">
+                        <h4><i class="fas fa-bullseye"></i> Career Goal & Readiness</h4>
+                        <p>Aiming to grow with Fwone (Yuen Long), I have a clear action plan to contribute effectively as an IT support professional.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 附加材料 -->
+            <div class="card" style="margin-top: 30px;">
+                <h3>Additional Supporting Documents</h3>
+                <ul>
+                    <li>IT Support Interview Preparation Notes</li>
+                    <li>Yuen Long District IT Industry Research Note</li>
+                    <li>Personal Learning Log</li>
+                    <li>Volunteer Service Certificate</li>
+                </ul>
+                <p style="margin-top: 15px;"><em>These documents demonstrate my proactive research attitude, continuous learning ability, and strong sense of social responsibility.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="thank-you">Thank You For Your Attention</div>
+                <p>This e-portfolio demonstrates my readiness for a professional IT support career and my commitment to continuous development in the 21st century workplace.</p>
+                <p><strong>Ho Man Ki | Student No.: 240122568 | Programme: IT114105 / 2B</strong></p>
+                <p>Contact: homanki@example.edu.hk | LinkedIn: linkedin.com/in/homanki</p>
+                
+                <div class="copyright">
+                    © 2023 Ho Man Ki. E-portfolio for SDD4007 - Enhancing Competencies in the 21st Century Workplace.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // 点击导航链接后关闭移动菜单
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 滚动时高亮当前部分
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
